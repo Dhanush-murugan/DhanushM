@@ -1,0 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 193, 110, 0.3), transparent 26%),
+      radial-gradient(circle at bottom right, rgba(100, 159, 121, 0.25), transparent 28%),
+      linear-gradient(180deg, #fffdf8 0%, #fff8ef 100%);
+  }
+
+  ::selection {
+    background: #f28312;
+    color: white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border border-white/40 bg-white/70 shadow-panel backdrop-blur-xl;
+  }
+
+  .section-shell {
+    @apply rounded-[32px] border border-white/50 bg-white/70 p-5 shadow-panel backdrop-blur-xl sm:p-6;
+  }
+
+  .spice-button {
+    @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-saffron-600 hover:shadow-glow;
+  }
+
+  .spice-button-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/60 bg-white/90 px-5 py-3 font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-white;
+  }
+
+  .spice-input {
+    @apply w-full rounded-2xl border border-stone-200 bg-white/80 px-4 py-3 text-sm outline-none transition placeholder:text-stone-400 focus:border-saffron-400 focus:ring-4 focus:ring-saffron-100;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-stone-200 bg-white/80 px-3 py-2 text-sm font-medium text-stone-700 transition duration-200 hover:border-saffron-300 hover:text-saffron-700;
+  }
+}
